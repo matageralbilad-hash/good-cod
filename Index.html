@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قود كود | GOOD CODE — إنشاء وإتقان رقمي</title>
+  <meta name="description" content="قود كود (GOOD CODE) بقيادة علي حسين السقاف — إنشاء وإتقان رقمي، تطوير المواقع، المتاجر الذكية، الأنظمة المؤسسية، وتطبيقات الذكاء الاصطناعي." />
+
+  <!-- Google Fonts: Cairo (Arabic), Outfit (English), JetBrains Mono (Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#040B1A',
+              900: '#08182F',
+              800: '#0D2242',
+            },
+            brand: {
+              blue: '#0066FF',
+              cyan: '#00C2FF',
+            }
+          },
+          boxShadow: {
+            'glow-blue': '0 0 30px -5px rgba(0, 102, 255, 0.45)',
+            'glow-cyan': '0 0 35px -5px rgba(0, 194, 255, 0.45)',
+            'glow-gold': '0 0 35px -5px rgba(245, 158, 11, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Typography & Theme Variables */
+    :root {
+      --bg-primary: #F8FAFC;
+      --bg-secondary: #FFFFFF;
+      --text-primary: #040B1A;
+      --text-secondary: #475569;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(0, 102, 255, 0.16);
+      --card-shadow: 0 12px 32px -10px rgba(4, 11, 26, 0.08);
+    }
+
+    html.dark {
+      --bg-primary: #040B1A;
+      --bg-secondary: #08182F;
+      --text-primary: #FFFFFF;
+      --text-secondary: #94A3B8;
+      --glass-bg: rgba(8, 24, 47, 0.65);
+      --glass-border: rgba(0, 140, 255, 0.2);
+      --card-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--card-shadow);
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 194, 255, 0.55);
+      box-shadow: 0 20px 45px -12px rgba(0, 102, 255, 0.25);
+    }
+
+    /* Brand Gradient Text */
+    .text-brand-gradient {
+      background: linear-gradient(135deg, #0066FF 0%, #00C2FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .bg-brand-gradient {
+      background: linear-gradient(135deg, #0066FF 0%, #00C2FF 100%);
+    }
+
+    /* Featured Grand Card Glow */
+    .featured-glow-1 {
+      border: 1.5px solid rgba(0, 194, 255, 0.55);
+      box-shadow: 0 0 40px -12px rgba(0, 194, 255, 0.32);
+    }
+    .featured-glow-2 {
+      border: 1.5px solid rgba(245, 158, 11, 0.5);
+      box-shadow: 0 0 40px -12px rgba(245, 158, 11, 0.25);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Typing Cursor */
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1s infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #0066FF, #00C2FF);
+      border-radius: 999px;
+    }
+
+    /* Filter Tab Active State */
+    .filter-btn.active {
+      background: linear-gradient(135deg, #0066FF 0%, #00C2FF 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 8px 24px -6px rgba(0, 102, 255, 0.5);
+    }
+
+    /* Logo Primary Color Adaptation */
+    .logo-dark-part {
+      fill: #040B1A;
+      transition: fill 0.35s ease;
+    }
+    html.dark .logo-dark-part {
+      fill: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-blue selection:text-white">
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+    <div class="glass-panel px-5 py-3 rounded-2xl flex items-center gap-3 border border-brand-cyan/40 shadow-glow-cyan">
+      <span class="w-2.5 h-2.5 rounded-full bg-brand-cyan animate-pulse"></span>
+      <span id="toast-message" class="text-sm font-bold">تم النسخ بنجاح!</span>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY GLASSMORPHISM NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 py-3 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
+      <!-- Brand Logo (Inline SVG matching GOOD CODE Identity) -->
+      <a href="#home" class="flex items-center gap-3 group focus:outline-none" aria-label="قود كود الرئيسية">
+        <svg class="w-12 h-10 sm:w-14 sm:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gcGradNav" x1="60" y1="8" x2="112" y2="68" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00C2FF"/>
+              <stop offset="100%" stop-color="#0066FF"/>
+            </linearGradient>
+          </defs>
+          <!-- Left C Bracket -->
+          <path class="logo-dark-part" d="M54 12H32C17.64 12 6 23.64 6 38C6 52.36 17.64 64 32 64H54V52H32C24.27 52 18 45.73 18 38C18 30.27 24.27 24 32 24H54V12Z"/>
+          <!-- Right Reverse C Bracket -->
+          <path d="M66 12H88C102.36 12 114 23.64 114 38C114 52.36 102.36 64 88 64H66V52H88C95.73 52 102 45.73 102 38C102 30.27 95.73 24 88 24H66V12Z" fill="url(#gcGradNav)"/>
+          <!-- Center </> Code Symbol -->
+          <path class="logo-dark-part" d="M47 29L38 38L47 47" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M73 29L82 38L73 47" stroke="url(#gcGradNav)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M64 25L56 51" stroke="url(#gcGradNav)" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+        <div class="leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="font-cairo font-black text-base sm:text-lg tracking-tight">قود كود</span>
+            <span class="font-outfit font-extrabold text-xs sm:text-sm text-brand-gradient hidden xs:inline">G∞D CODE</span>
+          </div>
+          <p class="text-[10px] sm:text-[11px] font-semibold text-slate-500 dark:text-slate-400">إنشاء وإتقان رقمي</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-bold">
+        <a href="#home" class="px-3 py-2 rounded-xl hover:text-brand-cyan hover:bg-brand-blue/10 transition-colors">الرئيسية</a>
+        <a href="#capabilities" class="px-3 py-2 rounded-xl hover:text-brand-cyan hover:bg-brand-blue/10 transition-colors">قدراتنا</a>
+        <a href="#portfolio" class="px-3 py-2 rounded-xl hover:text-brand-cyan hover:bg-brand-blue/10 transition-colors">معرض الأعمال</a>
+        <a href="#opportunities" class="px-3 py-2 rounded-xl hover:text-brand-cyan hover:bg-brand-blue/10 transition-colors">فرص للاستثمار</a>
+        <a href="#leadership" class="px-3 py-2 rounded-xl hover:text-brand-cyan hover:bg-brand-blue/10 transition-colors">عن القيادة</a>
+        <a href="#methodology" class="px-3 py-2 rounded-xl hover:text-brand-cyan hover:bg-brand-blue/10 transition-colors">منهجيتنا</a>
+        <a href="#contact" class="px-3 py-2 rounded-xl hover:text-brand-cyan hover:bg-brand-blue/10 transition-colors">تواصل معنا</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle + CTA + Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والنهاري" class="p-2.5 rounded-xl border border-brand-blue/25 hover:border-brand-cyan hover:bg-brand-blue/10 transition-all">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-5 h-5 text-brand-cyan hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-5 h-5 text-navy-950 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Glowing CTA -->
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-brand-gradient text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-glow-blue hover:scale-105 active:scale-95 transition-transform">
+          <span>ابدأ مشروعك</span>
+          <svg class="w-4 h-4 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="فتح القائمة" class="lg:hidden p-2.5 rounded-xl border border-brand-blue/25 hover:bg-brand-blue/10 transition-colors">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-drawer" class="lg:hidden hidden mt-2 max-w-7xl mx-auto glass-panel rounded-2xl p-4 space-y-2 border border-brand-cyan/30">
+      <a href="#home" class="mobile-link block px-4 py-3 rounded-xl font-bold hover:bg-brand-blue/15">الرئيسية</a>
+      <a href="#capabilities" class="mobile-link block px-4 py-3 rounded-xl font-bold hover:bg-brand-blue/15">قدراتنا</a>
+      <a href="#portfolio" class="mobile-link block px-4 py-3 rounded-xl font-bold hover:bg-brand-blue/15">معرض الأعمال (13 مشروع)</a>
+      <a href="#opportunities" class="mobile-link block px-4 py-3 rounded-xl font-bold hover:bg-brand-blue/15">فرص للبيع والاستثمار</a>
+      <a href="#leadership" class="mobile-link block px-4 py-3 rounded-xl font-bold hover:bg-brand-blue/15">عن القيادة</a>
+      <a href="#methodology" class="mobile-link block px-4 py-3 rounded-xl font-bold hover:bg-brand-blue/15">منهجيتنا</a>
+      <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl font-bold bg-brand-gradient text-white text-center shadow-glow-blue">ابدأ مشروعك الآن</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <!-- Interactive Constellation Canvas -->
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80 dark:opacity-100"></canvas>
+
+    <!-- Ambient Radial Glows -->
+    <div class="absolute top-1/4 -right-24 w-96 h-96 bg-brand-blue/20 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 -left-24 w-96 h-96 bg-brand-cyan/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto w-full">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Right Column: Hero Text -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+          <!-- Floating Status Badge -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-brand-cyan/35 text-xs sm:text-sm font-bold text-brand-blue dark:text-brand-cyan shadow-glow-cyan">
+            <span class="w-2 h-2 rounded-full bg-brand-cyan animate-ping"></span>
+            <span>✦ إنشاء وإتقان رقمي • قود كود GOOD CODE</span>
+          </div>
+
+          <!-- Dramatic Headline -->
+          <h1 class="text-4xl sm:text-5xl xl:text-6xl font-black leading-[1.2] tracking-tight">
+            نبتكر المستقبل الرقمي..
+            <span class="block mt-2 text-brand-gradient">بأكواد استثنائية</span>
+          </h1>
+
+          <!-- Persuasive Subtitle -->
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            في <strong class="text-navy-950 dark:text-white">قود كود</strong>، لا نصنع مجرد مواقع عادية؛ بل نهندس تجارب رقمية عالمية — من المنصات التفاعلية المرتبطة بالسوشيال ميديا، والمتاجر الإلكترونية المدعومة بالذكاء الاصطناعي، وحتى الأنظمة الخاصة للمستوصفات وشركات السفريات.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#portfolio" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-brand-gradient text-white font-extrabold px-7 py-4 rounded-2xl shadow-glow-blue hover:scale-105 active:scale-95 transition-all">
+              <span>استكشف أعمالنا (13 مشروع)</span>
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 glass-panel font-extrabold px-7 py-4 rounded-2xl border border-brand-blue/35 hover:border-brand-cyan hover:bg-brand-blue/10 transition-all">
+              <span>تواصل لبناء مشروعك</span>
+              <span class="text-brand-cyan">←</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Left Column: Live Code & Capability Showcase Card -->
+        <div class="lg:col-span-5 relative">
+          <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-brand-cyan/30 shadow-glow-blue relative overflow-hidden">
+            <!-- Window Top Bar -->
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200 dark:border-slate-700/60">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+              </div>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">good-code-engine.ts</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">LIVE</span>
+            </div>
+
+            <!-- Live Typing Code Block (LTR for code readability) -->
+            <div dir="ltr" class="font-mono text-xs sm:text-sm leading-relaxed bg-navy-950 text-slate-200 rounded-2xl p-4 sm:p-5 min-h-[210px] border border-brand-blue/30 shadow-inner">
+              <div class="text-slate-500 mb-2">// GOOD CODE — Digital Perfection Engine</div>
+              <pre id="live-code-output" class="whitespace-pre-wrap text-left"></pre><span class="inline-block w-2 h-4 bg-brand-cyan align-middle cursor-blink"></span>
+            </div>
+
+            <!-- Floating Capability Chips -->
+            <div class="grid grid-cols-2 gap-2.5 mt-4">
+              <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-blue/10 border border-brand-blue/20 text-xs font-bold">
+                <span class="text-brand-cyan">⚡</span> AI Engine &amp; Groq
+              </div>
+              <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-cyan/10 border border-brand-cyan/20 text-xs font-bold">
+                <span class="text-brand-blue">☁️</span> Realtime Cloud
+              </div>
+              <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs font-bold">
+                <span>📱</span> Mobile-First UI
+              </div>
+              <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs font-bold">
+                <span>🛡️</span> Enterprise Grade
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Metric Pill -->
+          <div class="hidden sm:flex items-center gap-3 glass-panel px-4 py-2.5 rounded-2xl border border-brand-cyan/40 absolute -bottom-5 -right-4 animate-float shadow-glow-cyan">
+            <div class="w-9 h-9 rounded-xl bg-brand-gradient flex items-center justify-center text-white font-black">∞</div>
+            <div class="text-xs">
+              <p class="font-extrabold">جودة بلا حدود</p>
+              <p class="text-slate-500 dark:text-slate-400">كل مشروع تحفة فنية</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Stats Strip -->
+      <div class="mt-14 sm:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="font-outfit font-black text-3xl sm:text-4xl text-brand-gradient">13+</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 mt-1">مشروع ومنصة متميزة</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="font-outfit font-black text-3xl sm:text-4xl text-brand-gradient">100%</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 mt-1">توافق مثالي مع الجوال</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="font-outfit font-black text-3xl sm:text-4xl text-brand-gradient">AI</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 mt-1">تكامل ذكاء اصطناعي</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center">
+          <div class="font-outfit font-black text-3xl sm:text-4xl text-brand-gradient">∞</div>
+          <div class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 mt-1">إبداع وجودة بلا حدود</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CAPABILITIES BENTO GRID ==================== -->
+  <section id="capabilities" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold bg-brand-blue/15 text-brand-blue dark:text-brand-cyan border border-brand-blue/25 mb-3">ماذا نصنع في قود كود؟</span>
+        <h2 class="text-3xl sm:text-4xl font-black mb-4">قدرات برمجية شاملة <span class="text-brand-gradient">تحوّل أي فكرة لواقع</span></h2>
+        <p class="text-slate-600 dark:text-slate-400">سواء كنت تبحث عن متجر إلكتروني ذكي، نظام خاص لشركتك، أو منصة تفاعلية غير مسبوقة — نملك الخبرة والتقنية لبنائها بأعلى معايير الإتقان.</p>
+      </div>
+
+      <!-- Asymmetric Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-5 reveal">
+        <!-- Card 1 (Wide) -->
+        <div class="md:col-span-4 glass-card rounded-3xl p-7 flex flex-col justify-between relative overflow-hidden">
+          <div class="w-12 h-12 rounded-2xl bg-brand-gradient flex items-center justify-center text-white text-2xl mb-5 shadow-glow-blue">🛒</div>
+          <div>
+            <h3 class="text-xl font-black mb-2">التجارة الإلكترونية الذكية</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">متاجر إلكترونية متكاملة تشمل سلة مشتريات سلسة، نظام مسابقات وربح نقاط خصم، خيارات توصيل متعددة، ودمج الذكاء الاصطناعي لاقتراح المنتجات المناسبة لكل عميل.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-5">
+            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-brand-blue/10 text-brand-blue dark:text-brand-cyan">سلة متكاملة</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-brand-blue/10 text-brand-blue dark:text-brand-cyan">توصيات AI</span>
+            <span class="px-3 py-1 rounded-lg text-xs font-bold bg-brand-blue/10 text-brand-blue dark:text-brand-cyan">نقاط ومكافآت</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="md:col-span-2 glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-2xl mb-5">🏢</div>
+          <div>
+            <h3 class="text-xl font-black mb-2">الأنظمة المؤسسية والخاصة</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">أنظمة مخصصة لإدارة المستوصفات والمواعيد، وكالات السفريات والسياحة، ولوحات تحكم محمية عالية الأمان.</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="md:col-span-2 glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div class="w-12 h-12 rounded-2xl bg-brand-cyan/20 border border-brand-cyan/30 flex items-center justify-center text-2xl mb-5">🚀</div>
+          <div>
+            <h3 class="text-xl font-black mb-2">المنصات التفاعلية والإبداعية</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">أفكار مبتكرة مرتبطة بالسوشيال ميديا، منصات عرض أفلام للمقاهي، وتطبيقات مكالمات فورية عبر المتصفح.</p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="md:col-span-2 glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div class="w-12 h-12 rounded-2xl bg-purple-600/20 border border-purple-500/30 flex items-center justify-center text-2xl mb-5">🤖</div>
+          <div>
+            <h3 class="text-xl font-black mb-2">دمج الذكاء الاصطناعي</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">توظيف نماذج AI مثل Groq API لبناء توصيات ذكية، أدوات مؤتمتة، ومساعدين رقميين يضاعفون قيمة مشروعك.</p>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="md:col-span-2 glass-card rounded-3xl p-7 flex flex-col justify-between">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-2xl mb-5">🎨</div>
+          <div>
+            <h3 class="text-xl font-black mb-2">واجهات عالمية UI/UX</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">تصميم Mobile-First فائق السرعة، وهوية بصرية متكاملة تخطف الأنظار من اللحظة الأولى على كل الشاشات.</p>
+          </div>
+        </div>
+
+        <!-- Card 6 (Full Width Banner) -->
+        <div class="md:col-span-6 glass-card rounded-3xl p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-brand-cyan/30">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 shrink-0 rounded-2xl bg-brand-gradient flex items-center justify-center text-white text-2xl">☁️</div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-black">بنية سحابية حديثة وأداء فائق</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300">نعتمد على أقوى التقنيات السحابية العالمية لضمان سرعة واستقرار 99.9% لمشروعك.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-500 border border-amber-500/25">Firebase Realtime</span>
+            <span class="px-3 py-1.5 rounded-xl bg-slate-500/15 dark:text-white border border-slate-500/25">Vercel Edge</span>
+            <span class="px-3 py-1.5 rounded-xl bg-brand-blue/15 text-brand-blue dark:text-brand-cyan border border-brand-blue/25">ImageKit CDN</span>
+            <span class="px-3 py-1.5 rounded-xl bg-purple-500/15 text-purple-400 border border-purple-500/25">Groq AI</span>
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-500 border border-emerald-500/25">WebRTC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RANKED PORTFOLIO SHOWCASE (13 PROJECTS) ==================== -->
+  <section id="portfolio" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+        <span class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold bg-brand-blue/15 text-brand-blue dark:text-brand-cyan border border-brand-blue/25 mb-3">معرض أعمال قود كود</span>
+        <h2 class="text-3xl sm:text-4xl font-black mb-4">أعمالنا المرتّبة <span class="text-brand-gradient">من الأبرز إلى الأحدث</span></h2>
+        <p class="text-slate-600 dark:text-slate-400">13 مشروعاً حقيقياً متنوعاً تثبت قدرتنا على ابتكار أي فكرة — في قود كود لا يوجد عمل عادي، كل مشروع صُمم ليبهر وينجح.</p>
+      </div>
+
+      <!-- Interactive Filter Tabs -->
+      <div id="portfolio-filters" class="flex flex-wrap items-center justify-center gap-2.5 mb-12 reveal">
+        <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold glass-panel border border-brand-blue/25 transition-all">الكل (13)</button>
+        <button data-filter="featured" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold glass-panel border border-brand-blue/25 transition-all">🏆 الأبرز والأقوى</button>
+        <button data-filter="stores" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold glass-panel border border-brand-blue/25 transition-all">🛒 متاجر ومنصات</button>
+        <button data-filter="enterprise" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold glass-panel border border-brand-blue/25 transition-all">🏢 أنظمة مؤسسية وخاصة</button>
+        <button data-filter="forsale" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold glass-panel border border-brand-blue/25 transition-all">💎 متاح للبيع والاستثمار</button>
+        <button data-filter="tools" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold glass-panel border border-brand-blue/25 transition-all">⚡ أدوات وتطبيقات</button>
+      </div>
+
+      <!-- Dynamic Portfolio Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+        <!-- Injected dynamically via JavaScript from PROJECTS array -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== READY-TO-OWN & INVESTMENT OPPORTUNITIES ==================== -->
+  <section id="opportunities" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+    <div class="max-w-7xl mx-auto">
+      <div class="glass-panel rounded-[2rem] p-6 sm:p-10 lg:p-12 border border-amber-500/30 relative overflow-hidden reveal">
+        <div class="absolute -top-24 -left-24 w-72 h-72 bg-amber-500/15 rounded-full blur-[90px] pointer-events-none"></div>
+
+        <div class="text-center max-w-3xl mx-auto mb-10 relative z-10">
+          <span class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-500 border border-amber-500/30 mb-3">فرص جاهزة للانطلاق الفوري</span>
+          <h2 class="text-3xl sm:text-4xl font-black mb-3">مشاريع جاهزة <span class="text-brand-gradient">للبيع والاستثمار</span></h2>
+          <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base">اختصر شهوراً من التطوير! امتلك أو استثمر في منصات جاهزة ومبنية بأحدث التقنيات.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 relative z-10">
+          <!-- Opportunity 1 -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between border-amber-500/30">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl">🛒</span>
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-500">للبيع أو الاستثمار</span>
+              </div>
+              <h3 class="text-xl font-black mb-2">منصة متاجر البلاد</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">منصة تجارة إلكترونية شاملة مدعومة بالذكاء الاصطناعي ونظام مسابقات ونقاط خصم، جاهزة للتشغيل التجاري الفوري أو الشراكة الاستثمارية.</p>
+            </div>
+            <button onclick="inquireAboutProject('منصة متاجر البلاد (شراء / استثمار)')" class="w-full py-3 rounded-xl bg-brand-gradient text-white font-bold text-sm shadow-glow-blue hover:opacity-95 transition-opacity">استفسر عن الشراء أو الاستثمار</button>
+          </div>
+
+          <!-- Opportunity 2 -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between border-brand-cyan/30">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl">🎬</span>
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-brand-cyan/15 text-brand-cyan">جاهز للبيع الفوري</span>
+              </div>
+              <h3 class="text-xl font-black mb-2">منصة إيفون نت (iFon Net)</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">منصة سينمائية لعرض الأفلام والمسلسلات ومحتوى الأطفال، صُممت خصيصاً للمقاهي والاستراحات وجاهزة للامتلاك والتخصيص باسمك.</p>
+            </div>
+            <button onclick="inquireAboutProject('منصة إيفون نت (شراء فوري)')" class="w-full py-3 rounded-xl bg-brand-gradient text-white font-bold text-sm shadow-glow-blue hover:opacity-95 transition-opacity">اطلب امتلاك المنصة</button>
+          </div>
+
+          <!-- Opportunity 3 -->
+          <div class="glass-card rounded-2xl p-6 flex flex-col justify-between border-emerald-500/30">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl">🤝</span>
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-500">للمؤسسات والجمعيات</span>
+              </div>
+              <h3 class="text-xl font-black mb-2">تطبيق كفالة النعمة</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">تطبيق إنساني متكامل للوساطة بين المتصدقين والمؤسسات الخيرية لحفظ النعمة وإيصالها للمحتاجين. جاهز للتبني والتشغيل المؤسسي.</p>
+            </div>
+            <button onclick="inquireAboutProject('تطبيق كفالة النعمة (تبني وتشغيل لمؤسسة)')" class="w-full py-3 rounded-xl bg-brand-gradient text-white font-bold text-sm shadow-glow-blue hover:opacity-95 transition-opacity">تبنّي المشروع لمؤسستك</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LEADERSHIP SECTION ==================== -->
+  <section id="leadership" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="glass-panel rounded-[2rem] p-6 sm:p-10 lg:p-12 reveal">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <!-- Avatar & Badge -->
+          <div class="lg:col-span-4 flex flex-col items-center text-center">
+            <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-brand-gradient p-1 shadow-glow-blue mb-5">
+              <div class="w-full h-full rounded-[1.35rem] bg-navy-950 flex flex-col items-center justify-center p-4 text-white">
+                <svg class="w-20 h-14 mb-2" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M54 12H32C17.64 12 6 23.64 6 38C6 52.36 17.64 64 32 64H54V52H32C24.27 52 18 45.73 18 38C18 30.27 24.27 24 32 24H54V12Z" fill="#FFFFFF"/>
+                  <path d="M66 12H88C102.36 12 114 23.64 114 38C114 52.36 102.36 64 88 64H66V52H88C95.73 52 102 45.73 102 38C102 30.27 95.73 24 88 24H66V12Z" fill="#00C2FF"/>
+                  <path d="M47 29L38 38L47 47" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M73 29L82 38L73 47" stroke="#00C2FF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M64 25L56 51" stroke="#00C2FF" stroke-width="5.5" stroke-linecap="round"/>
+                </svg>
+                <span class="font-outfit font-extrabold text-sm tracking-widest text-brand-cyan">FOUNDER &amp; CEO</span>
+              </div>
+            </div>
+            <h3 class="text-2xl font-black">علي حسين السقاف</h3>
+            <p class="font-outfit text-sm font-bold text-brand-blue dark:text-brand-cyan mt-1">Ali Hussain Al-Saggaf</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">المؤسس والمدير التنفيذي • Full-Stack Developer</p>
+          </div>
+
+          <!-- Executive Bio & Tech Stack -->
+          <div class="lg:col-span-8 space-y-6">
+            <div>
+              <span class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold bg-brand-blue/15 text-brand-blue dark:text-brand-cyan mb-3">بقيادة من؟ — قيادة قود كود</span>
+              <h2 class="text-2xl sm:text-3xl font-black mb-3">«في قود كود لا يوجد عمل عادي؛ كل مشروع يُبنى ليُبهر وينجح»</h2>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                بشغفٍ لا يعرف الحدود بالتقنية والابتكار، يقود المهندس <strong>علي حسين السقاف</strong> وكالة <strong>قود كود (GOOD CODE)</strong> لصناعة حلول رقمية عالية التأثير. من سيئون – حضرموت إلى جميع أنحاء العالم العربي والعالم، نجمع بين هندسة البرمجيات الدقيقة، التصميم العصري الجذاب، وتكامل الذكاء الاصطناعي لنمنح عملاءنا تفوقاً رقمياً حقيقياً.
+              </p>
+            </div>
+
+            <!-- Interactive Tech Stack Showcase -->
+            <div>
+              <h4 class="text-sm font-extrabold mb-3 text-slate-500 dark:text-slate-400">التقنيات والأدوات التي نتقنها:</h4>
+              <div class="flex flex-wrap gap-2.5 font-mono text-xs font-bold">
+                <span class="px-3.5 py-2 rounded-xl glass-card border-brand-blue/25">HTML5</span>
+                <span class="px-3.5 py-2 rounded-xl glass-card border-brand-blue/25">CSS3 / Tailwind</span>
+                <span class="px-3.5 py-2 rounded-xl glass-card border-brand-blue/25">JavaScript ES6+</span>
+                <span class="px-3.5 py-2 rounded-xl glass-card border-brand-blue/25">React / Next.js</span>
+                <span class="px-3.5 py-2 rounded-xl glass-card border-brand-blue/25">Firebase Realtime</span>
+                <span class="px-3.5 py-2 rounded-xl glass-card border-brand-blue/25">Vercel</span>
+                <span class="px-3.5 py-2 rounded-xl glass-card border-brand-blue/25">ImageKit</span>
+                <span class="px-3.5 py-2 rounded-xl glass-card border-brand-blue/25">AI / Groq APIs</span>
+                <span class="px-3.5 py-2 rounded-xl glass-card border-brand-blue/25">WebRTC</span>
+                <span class="px-3.5 py-2 rounded-xl glass-card border-brand-blue/25">UI/UX Design</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WORK METHODOLOGY ==================== -->
+  <section id="methodology" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold bg-brand-blue/15 text-brand-blue dark:text-brand-cyan border border-brand-blue/25 mb-3">منهجيتنا في العمل</span>
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">رحلتنا لتحويل فكرتك إلى <span class="text-brand-gradient">تحفة رقمية</span></h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+        <div class="glass-card rounded-3xl p-6 relative">
+          <div class="font-outfit font-black text-4xl text-brand-blue/25 mb-3">01</div>
+          <h3 class="text-lg font-black mb-2">دراسة الفكرة والاستراتيجية</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">نفهم أهدافك وجمهورك بدقة، ونضع خطة تقنية وتجارية تضمن تميز مشروعك وتفوقه.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-6 relative">
+          <div class="font-outfit font-black text-4xl text-brand-cyan/30 mb-3">02</div>
+          <h3 class="text-lg font-black mb-2">تصميم واجهة ساحرة</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">نصمم تجربة مستخدم سلسة وواجهات عصرية تليق بهويتك وتعمل بانسيابية على الجوال والحاسوب.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-6 relative">
+          <div class="font-outfit font-black text-4xl text-brand-blue/25 mb-3">03</div>
+          <h3 class="text-lg font-black mb-2">البرمجة والذكاء الاصطناعي</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">نكتب أكواداً نظيفة وسريعة مع ربط قواعد البيانات السحابية وخدمات الذكاء الاصطناعي.</p>
+        </div>
+        <div class="glass-card rounded-3xl p-6 relative">
+          <div class="font-outfit font-black text-4xl text-brand-cyan/30 mb-3">04</div>
+          <h3 class="text-lg font-black mb-2">الإطلاق والدعم المستمر</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">نختبر كل تفصيل بدقة، نطلق مشروعك للعالم، ونبقى بجانبك للتطوير والدعم المستمر.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT & PROJECT INQUIRY HUB ==================== -->
+  <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold bg-brand-blue/15 text-brand-blue dark:text-brand-cyan border border-brand-blue/25 mb-3">تواصل مع قود كود</span>
+        <h2 class="text-3xl sm:text-4xl font-black mb-3">جاهز نبدأ <span class="text-brand-gradient">مشروعك القادم؟</span></h2>
+        <p class="text-slate-600 dark:text-slate-400">أرسل تفاصيل فكرتك أو استفسارك الآن وسنتواصل معك فوراً لتحويلها إلى واقع ملموس.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start reveal">
+        <!-- Right Column: Quick Direct Contact Cards -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- WhatsApp -->
+          <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-2xl">💬</div>
+              <div>
+                <h4 class="font-extrabold text-sm">واتساب مباشر</h4>
+                <p dir="ltr" class="font-mono text-xs text-slate-500 dark:text-slate-400 text-right">+967 770 000 000</p>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="copyText('+967770000000', 'تم نسخ رقم الواتساب!')" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-500/10 hover:bg-brand-blue/20 transition-colors">نسخ</button>
+              <a href="https://wa.me/967770000000" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-white hover:opacity-90 transition-opacity">فتح</a>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-brand-blue/15 text-brand-blue dark:text-brand-cyan flex items-center justify-center text-2xl">✉️</div>
+              <div>
+                <h4 class="font-extrabold text-sm">البريد الإلكتروني</h4>
+                <p class="font-mono text-xs text-slate-500 dark:text-slate-400">contact@goodcode.dev</p>
+              </div>
+            </div>
+            <button onclick="copyText('contact@goodcode.dev', 'تم نسخ البريد الإلكتروني!')" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-500/10 hover:bg-brand-blue/20 transition-colors">نسخ</button>
+          </div>
+
+          <!-- Instagram -->
+          <div class="glass-card rounded-2xl p-5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-pink-500/15 text-pink-500 flex items-center justify-center text-2xl">📸</div>
+              <div>
+                <h4 class="font-extrabold text-sm">إنستقرام</h4>
+                <p dir="ltr" class="font-mono text-xs text-slate-500 dark:text-slate-400 text-right">@alisayakil</p>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="copyText('@alisayakil', 'تم نسخ حساب إنستقرام!')" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-500/10 hover:bg-brand-blue/20 transition-colors">نسخ</button>
+              <a href="https://instagram.com/alisayakil" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-xs font-bold bg-pink-500 text-white hover:opacity-90 transition-opacity">زيارة</a>
+            </div>
+          </div>
+
+          <!-- Location -->
+          <div class="glass-card rounded-2xl p-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center text-2xl">🌍</div>
+            <div>
+              <h4 class="font-extrabold text-sm">الموقع الجغرافي</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400">سيئون - حضرموت • نعمل عن بُعد مع جميع دول العالم</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Left Column: Smart Project Request Form -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8">
+          <form id="contact-form" class="space-y-5" novalidate>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="client-name" class="block text-xs font-extrabold mb-2">الاسم الكامل *</label>
+                <input id="client-name" type="text" required placeholder="مثال: أحمد محمد" class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-navy-950/70 border border-slate-300 dark:border-brand-blue/30 focus:border-brand-cyan focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label for="client-contact" class="block text-xs font-extrabold mb-2">رقم الواتساب أو البريد *</label>
+                <input id="client-contact" type="text" required placeholder="مثال: 770000000 أو email@..." class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-navy-950/70 border border-slate-300 dark:border-brand-blue/30 focus:border-brand-cyan focus:outline-none text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label for="project-type" class="block text-xs font-extrabold mb-2">نوع الطلب *</label>
+              <select id="project-type" class="w-full px-4 py-3 rounded-xl bg-white/90 dark:bg-navy-950 border border-slate-300 dark:border-brand-blue/30 focus:border-brand-cyan focus:outline-none text-sm font-semibold">
+                <option value="بناء موقع أو متجر إلكتروني جديد">بناء موقع أو متجر إلكتروني جديد</option>
+                <option value="نظام خاص لشركة أو عيادة أو مؤسسة">نظام خاص لشركة أو عيادة أو مؤسسة</option>
+                <option value="شراء أو استثمار في مشروع جاهز">شراء أو استثمار في مشروع جاهز</option>
+                <option value="تصميم معرض أعمال احترافي">تصميم معرض أعمال احترافي</option>
+                <option value="فكرة مخصصة ومبتكرة">فكرة مخصصة ومبتكرة</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="project-details" class="block text-xs font-extrabold mb-2">تفاصيل الفكرة أو المشروع *</label>
+              <textarea id="project-details" rows="4" required placeholder="اشرح لنا فكرتك باختصار، أو اسم المشروع الذي ترغب في الاستفسار عنه..." class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-navy-950/70 border border-slate-300 dark:border-brand-blue/30 focus:border-brand-cyan focus:outline-none text-sm"></textarea>
+            </div>
+
+            <div id="form-error" class="hidden text-xs font-bold text-rose-500 bg-rose-500/10 border border-rose-500/30 rounded-xl px-4 py-3"></div>
+
+            <button type="submit" class="w-full py-4 rounded-2xl bg-brand-gradient text-white font-black text-sm sm:text-base shadow-glow-blue hover:scale-[1.01] active:scale-[0.99] transition-all">
+              إرسال الطلب وتجهيز رسالة واتساب 🚀
+            </button>
+          </form>
+
+          <!-- Form Success State -->
+          <div id="form-success" class="hidden text-center py-6 space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center text-3xl">✓</div>
+            <h3 class="text-xl font-black">تم تجهيز طلبك بنجاح!</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300">يمكنك إرسال الملخص مباشرة إلى واتساب قود كود للرد الفوري:</p>
+            <div id="form-summary-box" class="text-right text-xs font-semibold bg-slate-100 dark:bg-navy-950 p-4 rounded-2xl border border-brand-blue/25 whitespace-pre-line"></div>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+              <a id="whatsapp-send-link" href="#" target="_blank" rel="noopener" class="px-6 py-3 rounded-xl bg-emerald-500 text-white font-bold text-sm hover:opacity-90">إرسال عبر واتساب الآن 💬</a>
+              <button type="button" onclick="resetContactForm()" class="px-6 py-3 rounded-xl glass-panel font-bold text-sm">إرسال طلب آخر</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PREMIUM FOOTER ==================== -->
+  <footer class="border-t border-slate-200 dark:border-brand-blue/20 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <svg class="w-12 h-9" viewBox="0 0 120 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="logo-dark-part" d="M54 12H32C17.64 12 6 23.64 6 38C6 52.36 17.64 64 32 64H54V52H32C24.27 52 18 45.73 18 38C18 30.27 24.27 24 32 24H54V12Z"/>
+          <path d="M66 12H88C102.36 12 114 23.64 114 38C114 52.36 102.36 64 88 64H66V52H88C95.73 52 102 45.73 102 38C102 30.27 95.73 24 88 24H66V12Z" fill="#0066FF"/>
+          <path class="logo-dark-part" d="M47 29L38 38L47 47" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M73 29L82 38L73 47" stroke="#00C2FF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M64 25L56 51" stroke="#00C2FF" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="font-black text-base">قود كود | <span class="font-outfit text-brand-gradient">G∞D CODE</span></div>
+          <div class="text-xs text-slate-500 dark:text-slate-400">إنشاء وإتقان رقمي</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-5 text-xs font-bold text-slate-600 dark:text-slate-400">
+        <a href="#home" class="hover:text-brand-cyan">الرئيسية</a>
+        <a href="#capabilities" class="hover:text-brand-cyan">قدراتنا</a>
+        <a href="#portfolio" class="hover:text-brand-cyan">معرض الأعمال</a>
+        <a href="#opportunities" class="hover:text-brand-cyan">فرص الاستثمار</a>
+        <a href="#leadership" class="hover:text-brand-cyan">القيادة</a>
+        <a href="#contact" class="hover:text-brand-cyan">تواصل معنا</a>
+      </div>
+
+      <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 text-center md:text-left">
+        © 2026 قود كود (GOOD CODE) — جميع الحقوق محفوظة
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-navy-950/80 backdrop-blur-md">
+    <div id="modal-backdrop" class="absolute inset-0"></div>
+    <div class="relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto glass-panel rounded-3xl p-6 sm:p-8 border border-brand-cyan/40 shadow-glow-blue">
+      <button id="close-modal-btn" type="button" aria-label="إغلاق" class="absolute top-5 left-5 w-10 h-10 rounded-xl bg-slate-500/15 hover:bg-rose-500/20 hover:text-rose-500 flex items-center justify-center font-black transition-colors">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // 1. CENTRALIZED CONFIGURATION & PROJECTS DATA (Easy to edit & expand!)
+    // =========================================================================
+    const AGENCY_WHATSAPP = "967770000000"; // عدّل الرقم هنا برقمك الحقيقي مع رمز الدولة
+
+    const PROJECTS = [
+      {
+        rank: "01",
+        title: "مشروع قريتكم (Qaryatukum)",
+        url: "https://qaryatukum.vercel.app/",
+        badge: "🏆 الأفضل والأول • تفاعلي مبتكر",
+        badgeClass: "bg-brand-cyan/20 text-brand-cyan border-brand-cyan/40",
+        categories: ["featured", "platforms", "stores"],
+        featuredTier: 1,
+        icon: "🏡",
+        gradient: "from-sky-600 via-blue-700 to-indigo-900",
+        description: "برنامج ويب تفاعلي فريد مرتبط بالإنستقرام؛ يتيح للمتابعين إضافة منازلهم الخاصة عبر التعليق على منشوراتنا، تطوير بيوتهم، وتصفح بيوت من يحبون داخل قرية رقمية حية ومبتكرة.",
+        features: [
+          "ربط تفاعلي مبتكر مع تعليقات إنستقرام لإضافة المنازل تلقائياً",
+          "إمكانية تطوير وترقية منزلك الرقمي داخل القرية",
+          "تصفح بيوت الأصدقاء ومن تحب بواجهة جذابة وسلسة",
+          "فكرة إبداعية فريدة تجمع بين السوشيال ميديا وتطوير الويب"
+        ],
+        tech: ["Web App", "Instagram Interactive", "Realtime UI", "Vercel"]
+      },
+      {
+        rank: "02",
+        title: "منصة متاجر البلاد (Matager Al-Bilad)",
+        url: "https://project-folder-two.vercel.app/",
+        badge: "🔥 الأقوى • معروض للبيع والاستثمار",
+        badgeClass: "bg-amber-500/20 text-amber-400 border-amber-500/40",
+        categories: ["featured", "stores", "forsale"],
+        featuredTier: 2,
+        icon: "🛒",
+        gradient: "from-amber-500 via-orange-600 to-rose-700",
+        description: "منصة تجارة إلكترونية شاملة تجمع بين التسوق السلس والذكاء الاصطناعي لجلب منتجات تناسب استخدامك، مع نظام مسابقات وربح نقاط خصم. معروضة حالياً للبيع والاستثمار.",
+        features: [
+          "تصفح المنتجات بشكل منظم ومريح للمستخدم",
+          "نظام سلة المشتريات المتكامل (إضافة، حذف، وتحديث الكميات)",
+          "تصميم مرن (Responsive) متوافق مع شاشات الهواتف والحواسب",
+          "الربح عبر المسابقات وربح نقاط خصم حقيقية",
+          "توصيل طلبات وطرق شراء متعددة ومرنة",
+          "خدمة ذكاء اصطناعي (Groq AI) لجلب منتجات تناسب استخدامك"
+        ],
+        tech: ["HTML5", "CSS3", "JavaScript", "Firebase", "Vercel", "Groq AI", "ImageKit"]
+      },
+      {
+        rank: "03",
+        title: "نظام وتطبيق وفاء سيئون (Wafa Seiyun)",
+        url: null,
+        badge: "🔒 نسخة خاصة • من أعظم إنجازاتنا",
+        badgeClass: "bg-indigo-500/20 text-indigo-300 border-indigo-400/40",
+        categories: ["featured", "enterprise"],
+        icon: "✈️",
+        gradient: "from-indigo-700 via-slate-800 to-navy-950",
+        description: "تطبيق ونظام متكامل صُمم خصيصاً لشركة وفاء سيئون للسفريات والسياحة، يُعد من أضخم وأعظم الأنظمة التي أنشأتها قود كود منذ تأسيسها لإدارة العمل بكفاءة عالية (نسخة خاصة محمية).",
+        features: [
+          "نظام إدارة متكامل صُمم خصيصاً لمتطلبات شركة وفاء سيئون",
+          "حماية وخصوصية عالية للبيانات والعمليات الداخلية",
+          "أداء فائق وسهولة في إدارة الحجوزات والعملاء"
+        ],
+        tech: ["Enterprise System", "Private Cloud", "Dashboard", "High Security"]
+      },
+      {
+        rank: "04",
+        title: "تطبيق مستوصف باعلوي (Baealawy Clinic)",
+        url: null,
+        badge: "⚙️ قيد الإنشاء • قطاع طبي",
+        badgeClass: "bg-emerald-500/20 text-emerald-400 border-emerald-500/40",
+        categories: ["featured", "enterprise"],
+        icon: "🏥",
+        gradient: "from-emerald-600 via-teal-700 to-cyan-900",
+        description: "تطبيق ومنصة ذكية قيد التطوير لواحد من أكبر المستوصفات (مستوصف بن علوي)، يهدف لتنظيم الحجوزات وإدارة المواعيد والطوابير وتطوير تجربة المرضى رقمياً.",
+        features: [
+          "نظام ذكي لحجز المواعيد وإدارة العيادات والأطباء",
+          "تنظيم الطوابير وتقليل وقت الانتظار للمرضى",
+          "واجهة طبية عصرية سهلة الاستخدام لجميع الفئات"
+        ],
+        tech: ["HealthTech", "Booking System", "Realtime Sync", "In Development"]
+      },
+      {
+        rank: "05",
+        title: "تطبيق كفالة النعمة (Kafalat Al-Ne'mah)",
+        url: "https://commitment-letter.vercel.app/home.html",
+        badge: "🤝 معروض للمؤسسات • أثر إنساني",
+        badgeClass: "bg-emerald-500/20 text-emerald-400 border-emerald-500/40",
+        categories: ["featured", "enterprise", "forsale"],
+        icon: "🤲",
+        gradient: "from-teal-600 via-emerald-700 to-green-900",
+        description: "واحد من أقوى التطبيقات الإنسانية؛ يعمل كوسيط ذكي وموثوق بين المتصدق الذي فاض لديه طعام أو نعمة وبين المؤسسات الخيرية لإيصاله للمحتاج المناسب بكل كرامة وسرعة.",
+        features: [
+          "ربط مباشر وسريع بين المتصدقين والجمعيات والمؤسسات الخيرية",
+          "حفظ النعمة وتوجيهها للمحتاج المناسب بكرامة وشفافية",
+          "جاهز للتبني والتشغيل المباشر من قبل المؤسسات والجمعيات"
+        ],
+        tech: ["Charity Tech", "Web App", "Social Impact", "Vercel"]
+      },
+      {
+        rank: "06",
+        title: "أنوار طيبة للإلكترونيات والكهربائيات",
+        url: "https://taibahal.vercel.app/",
+        badge: "⚡ مشروع تجاري قوي",
+        badgeClass: "bg-brand-blue/20 text-brand-cyan border-brand-blue/40",
+        categories: ["featured", "stores"],
+        icon: "⚡",
+        gradient: "from-blue-600 via-cyan-700 to-slate-900",
+        description: "واحد من أقوى المتاجر ومعارض الأعمال، صُمم خصيصاً لمحلات أنوار طيبة للإلكترونيات والكهربائيات لعرض المنتجات وتسهيل تصفح العملاء بتجربة عصرية سريعة.",
+        features: [
+          "عرض احترافي للأجهزة الإلكترونية والكهربائية",
+          "تنظيم سلس للأقسام وسرعة فائقة في التصفح",
+          "تصميم متجاوب بالكامل مع الجوال"
+        ],
+        tech: ["E-Commerce", "Showcase", "Responsive UI", "Vercel"]
+      },
+      {
+        rank: "07",
+        title: "منصة إيفون نت (iFon Net)",
+        url: "https://ifon.vercel.app/",
+        badge: "🎬 معروض للبيع حالياً",
+        badgeClass: "bg-rose-500/20 text-rose-400 border-rose-500/40",
+        categories: ["platforms", "stores", "forsale"],
+        icon: "🎬",
+        gradient: "from-rose-600 via-purple-800 to-slate-950",
+        description: "منصة ترفيهية متكاملة لعرض الأفلام والمسلسلات ومحتوى الأطفال، صُممت بواجهة سينمائية احترافية خصيصاً للمقاهي والاستراحات وهي جاهزة ومعروضة للبيع الفوري.",
+        features: [
+          "واجهة سينمائية فاخرة لعرض الأفلام والمسلسلات وقسم خاص للأطفال",
+          "مصممة خصيصاً لشبكات المقاهي والاستراحات",
+          "جاهزة للبيع الفوري والتخصيص بهوية المشتري"
+        ],
+        tech: ["Streaming UI", "Entertainment", "For Sale", "Vercel"]
+      },
+      {
+        rank: "08",
+        title: "محرك المسابقات (Viral Contest)",
+        url: "https://viral-contest.vercel.app/",
+        badge: "🎁 أداة ويب مجانية",
+        badgeClass: "bg-purple-500/20 text-purple-300 border-purple-400/40",
+        categories: ["tools"],
+        icon: "🎁",
+        gradient: "from-fuchsia-600 via-purple-700 to-indigo-900",
+        description: "أداة ويب ذكية وسريعة لأصحاب المسابقات على فيسبوك وتيك توك وإنستقرام؛ ضع رابط المسابقة فقط ليتم فرز واختيار الفائزين بكل شفافية وسهولة ومجاناً.",
+        features: [
+          "دعم مسابقات فيسبوك، تيك توك، وإنستقرام",
+          "فرز عشوائي شفاف وعادل للفائزين بضغطة زر",
+          "مجانية وسريعة وتعمل مباشرة من المتصفح"
+        ],
+        tech: ["Social Tool", "Automation", "Free Web App", "Vercel"]
+      },
+      {
+        rank: "09",
+        title: "منصة صوتك القرآنية (Quran Smart App)",
+        url: "https://quran-smart-app.vercel.app/",
+        badge: "📖 منصة تعليمية (المحاكاة متوقفة حالياً)",
+        badgeClass: "bg-emerald-500/20 text-emerald-300 border-emerald-400/40",
+        categories: ["platforms", "tools"],
+        icon: "📖",
+        gradient: "from-emerald-700 via-green-800 to-slate-900",
+        description: "منصة قرآنية تقنية صُممت لمحاكاة القراء والتدريب على إتقان القراءة والتلاوة بأسلوب تفاعلي (ملاحظة: خدمة المحاكاة الصوتية متوقفة حالياً).",
+        features: [
+          "واجهة قرآنية مريحة ومناسبة للتدريب والتلاوة",
+          "فكرة تقنية هادفة لمحاكاة أصوات القراء وتحسين الأداء",
+          "تنويه: خدمة المحاكاة الصوتية متوقفة حالياً"
+        ],
+        tech: ["EdTech", "Quranic Platform", "Audio UI", "Vercel"]
+      },
+      {
+        rank: "10",
+        title: "متجر سقاف للجوالات (Saggaf Store)",
+        url: "https://saggaf.vercel.app/",
+        badge: "📱 متجر إلكتروني",
+        badgeClass: "bg-sky-500/20 text-sky-300 border-sky-400/40",
+        categories: ["stores"],
+        icon: "📱",
+        gradient: "from-slate-700 via-blue-800 to-navy-950",
+        description: "متجر إلكتروني ومعرض منتجات أنيق لمحل جوالات رجالي، مصمم بواجهة جذابة وتنظيم احترافي يبرز الأجهزة والملحقات بأفضل صورة.",
+        features: [
+          "تصميم عصري يليق بمتاجر الهواتف الذكية والإكسسوارات",
+          "تنظيم واضح للمنتجات والأسعار والتفاصيل",
+          "تجربة تصفح سريعة ومناسبة للجوال"
+        ],
+        tech: ["Mobile Store", "Catalog UI", "Responsive", "Vercel"]
+      },
+      {
+        rank: "11",
+        title: "متجر ومعرض الألماس (Almas Store)",
+        url: "https://almas-red.vercel.app/",
+        badge: "💎 نموذج للمعاينة",
+        badgeClass: "bg-rose-500/20 text-rose-300 border-rose-400/40",
+        categories: ["stores"],
+        icon: "💎",
+        gradient: "from-rose-700 via-red-800 to-slate-950",
+        description: "معرض ومتجر إلكتروني خصوصي بتصميم عصري فاخر، مخصص كنسخة معاينة لاستعراض جودة الواجهات وتجربة التسوق الاحترافية.",
+        features: [
+          "هوية بصرية فاخرة تناسب المتاجر الخاصة",
+          "عرض أنيق للمنتجات مع تجربة مستخدم سلسة",
+          "نسخة معاينة لإبراز جودة التصميم والبرمجة"
+        ],
+        tech: ["Luxury Store", "UI Showcase", "Preview", "Vercel"]
+      },
+      {
+        rank: "12",
+        title: "معرض أعمال سعيدان (Saeidan Portfolio)",
+        url: "https://saeidan-portfolio.vercel.app/",
+        badge: "🎨 بورتفوليو احترافي",
+        badgeClass: "bg-cyan-500/20 text-cyan-300 border-cyan-400/40",
+        categories: ["platforms"],
+        icon: "🎨",
+        gradient: "from-cyan-700 via-blue-800 to-indigo-950",
+        description: "معرض أعمال شخصي أنيق وجذاب صُمم لمصمم صور وموظف ذكاء اصطناعي لإبراز إبداعاته وخدماته بهوية بصرية احترافية.",
+        features: [
+          "تصميم شخصي يعكس الإبداع والاحترافية في مجال التصميم والذكاء الاصطناعي",
+          "عرض منظم للأعمال والخدمات وطرق التواصل",
+          "أداء خفيف وسرعة تحميل عالية"
+        ],
+        tech: ["Portfolio", "Personal Brand", "Modern UI", "Vercel"]
+      },
+      {
+        rank: "13",
+        title: "تطبيق تكلّم للمكالمات المباشرة (Tklam Call)",
+        url: "https://tklam-call.vercel.app/",
+        badge: "📞 اتصال مباشر فوري",
+        badgeClass: "bg-brand-blue/20 text-brand-cyan border-brand-blue/40",
+        categories: ["tools"],
+        icon: "📞",
+        gradient: "from-blue-700 via-indigo-800 to-slate-950",
+        description: "تطبيق ويب خفيف وسريع لإجراء مكالمات مباشرة بين طرفين من الجوال أو أي لابتوب عبر المتصفح فوراً وبكل بساطة.",
+        features: [
+          "مكالمات مباشرة بين طرفين دون الحاجة لتحميل تطبيقات معقدة",
+          "يعمل بسلاسة من الجوال أو أي لابتوب عبر المتصفح",
+          "واجهة بسيطة وفورية لبدء الاتصال خلال ثوانٍ"
+        ],
+        tech: ["WebRTC", "Direct Call", "Cross-Platform", "Vercel"]
+      }
+    ];
+
+    // =========================================================================
+    // 2. RENDER PORTFOLIO GRID & FILTERING
+    // =========================================================================
+    const portfolioGrid = document.getElementById("portfolio-grid");
+
+    function renderProjects(filter = "all") {
+      const filtered = filter === "all"
+        ? PROJECTS
+        : PROJECTS.filter(p => p.categories.includes(filter));
+
+      portfolioGrid.innerHTML = filtered.map(project => {
+        // Grand Featured layout for #01 and #02 when showing "all" or "featured"
+        const isGrand = (project.featuredTier === 1 || project.featuredTier === 2) && (filter === "all" || filter === "featured");
+        const colSpan = isGrand ? "lg:col-span-3" : "lg:col-span-2";
+        const glowClass = project.featuredTier === 1 ? "featured-glow-1" : (project.featuredTier === 2 ? "featured-glow-2" : "");
+
+        return `
+          <article class="${colSpan} glass-card ${glowClass} rounded-3xl overflow-hidden flex flex-col justify-between group">
+            <div>
+              <!-- Custom Stylized Visual Preview Banner (No broken image URLs) -->
+              <div class="relative h-44 sm:h-48 bg-gradient-to-br ${project.gradient} p-5 flex flex-col justify-between overflow-hidden">
+                <!-- Decorative Grid Pattern -->
+                <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 16px 16px;"></div>
+                <div class="relative z-10 flex items-center justify-between gap-2">
+                  <span class="font-outfit font-black text-lg px-3 py-1 rounded-xl bg-black/35 text-white backdrop-blur-md border border-white/15">#${project.rank}</span>
+                  <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-black/40 text-white backdrop-blur-md border border-white/20">${project.badge}</span>
+                </div>
+                <div class="relative z-10 flex items-end justify-between">
+                  <div class="w-14 h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-3xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+                    ${project.icon}
+                  </div>
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-white/75 bg-black/25 px-2.5 py-1 rounded-lg">GOOD CODE</span>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-6">
+                <h3 class="text-lg sm:text-xl font-black mb-2.5 group-hover:text-brand-cyan transition-colors">${project.title}</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4 line-clamp-3">${project.description}</p>
+
+                <!-- Tech Tags -->
+                <div class="flex flex-wrap gap-1.5 mb-2">
+                  ${project.tech.slice(0, 4).map(t => `<span class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-brand-blue/10 text-brand-blue dark:text-brand-cyan">${t}</span>`).join("")}
+                </div>
+              </div>
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="px-6 pb-6 pt-2 flex items-center gap-2.5">
+              ${project.url ? `
+                <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-brand-gradient text-white font-bold text-xs sm:text-sm shadow-glow-blue hover:opacity-95 transition-opacity">
+                  <span>معاينة حية</span>
+                  <span>↗</span>
+                </a>
+              ` : `
+                <span class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-slate-500/15 text-slate-500 dark:text-slate-400 font-bold text-xs sm:text-sm cursor-not-allowed">
+                  <span>${project.rank === "03" ? "نسخة خاصة 🔒" : "قيد التطوير ⚙️"}</span>
+                </span>
+              `}
+              <button type="button" onclick="openProjectModal('${project.rank}')" class="py-2.5 px-4 rounded-xl glass-panel border border-brand-blue/30 hover:border-brand-cyan font-bold text-xs sm:text-sm transition-colors">
+                التفاصيل
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Filter Buttons Event Listeners
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // =========================================================================
+    // 3. PROJECT DETAILS MODAL
+    // =========================================================================
+    const modal = document.getElementById("project-modal");
+    const modalContent = document.getElementById("modal-content");
+    const closeModalBtn = document.getElementById("close-modal-btn");
+    const modalBackdrop = document.getElementById("modal-backdrop");
+
+    function openProjectModal(rank) {
+      const p = PROJECTS.find(item => item.rank === rank);
+      if (!p) return;
+
+      modalContent.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="font-outfit font-black text-sm px-3 py-1 rounded-xl bg-brand-gradient text-white">#${p.rank}</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold border ${p.badgeClass}">${p.badge}</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="text-4xl">${p.icon}</span>
+            <h3 class="text-2xl sm:text-3xl font-black">${p.title}</h3>
+          </div>
+
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">${p.description}</p>
+
+          <div>
+            <h4 class="text-sm font-extrabold mb-3 text-brand-blue dark:text-brand-cyan">✨ أبرز الميزات والتفاصيل:</h4>
+            <ul class="space-y-2">
+              ${p.features.map(f => `
+                <li class="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-200">
+                  <span class="text-brand-cyan mt-0.5">✦</span>
+                  <span>${f}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-extrabold mb-2.5 text-slate-500 dark:text-slate-400">🛠️ التقنيات المستخدمة:</h4>
+            <div class="flex flex-wrap gap-2">
+              ${p.tech.map(t => `<span class="font-mono text-xs font-bold px-3 py-1.5 rounded-xl bg-brand-blue/10 text-brand-blue dark:text-brand-cyan border border-brand-blue/20">${t}</span>`).join("")}
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-200 dark:border-slate-700/60">
+            ${p.url ? `
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3.5 px-5 rounded-xl bg-brand-gradient text-white font-extrabold text-sm shadow-glow-blue hover:opacity-95">
+                زيارة المشروع الآن ↗
+              </a>
+            ` : ""}
+            <button type="button" onclick="inquireAboutProject('${p.title.replace(/'/g, "\\'")}')" class="flex-1 py-3.5 px-5 rounded-xl glass-panel border border-brand-cyan/40 hover:bg-brand-blue/15 font-extrabold text-sm transition-colors">
+              اطلب مشروعاً مشابهاً / استفسر الآن 💬
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProjectModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    closeModalBtn.addEventListener("click", closeProjectModal);
+    modalBackdrop.addEventListener("click", closeProjectModal);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeProjectModal();
+    });
+
+    // Jump to Contact Form & Pre-select Project
+    function inquireAboutProject(projectName) {
+      closeProjectModal();
+      const detailsField = document.getElementById("project-details");
+      const typeField = document.getElementById("project-type");
+      if (projectName.includes("شراء") || projectName.includes("استثمار") || projectName.includes("تبني")) {
+        typeField.value = "شراء أو استثمار في مشروع جاهز";
+      }
+      detailsField.value = `مرحباً فريق قود كود، أرغب في الاستفسار حول: ${projectName}\n`;
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => detailsField.focus(), 600);
+    }
+
+    // =========================================================================
+    // 4. DARK / LIGHT THEME TOGGLE & MOBILE MENU
+    // =========================================================================
+    const themeToggleBtn = document.getElementById("theme-toggle");
+    themeToggleBtn.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileDrawer = document.getElementById("mobile-drawer");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileDrawer.classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", () => mobileDrawer.classList.add("hidden"));
+    });
+
+    // =========================================================================
+    // 5. CLIPBOARD COPY & TOAST NOTIFICATION (Iframe-safe execCommand)
+    // =========================================================================
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2800);
+    }
+
+    function copyText(text, msg) {
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast(msg || "تم النسخ بنجاح!");
+      } catch (err) {
+        showToast("تعذر النسخ، يرجى النسخ يدوياً.");
+      }
+    }
+
+    // =========================================================================
+    // 6. SMART CONTACT FORM VALIDATION & WHATSAPP GENERATOR
+    // =========================================================================
+    const contactForm = document.getElementById("contact-form");
+    const formError = document.getElementById("form-error");
+    const formSuccess = document.getElementById("form-success");
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("client-name").value.trim();
+      const contact = document.getElementById("client-contact").value.trim();
+      const type = document.getElementById("project-type").value;
+      const details = document.getElementById("project-details").value.trim();
+
+      if (!name || !contact || !details) {
+        formError.textContent = "يرجى تعبئة جميع الحقول المطلوبة (الاسم، وسيلة التواصل، وتفاصيل الفكرة).";
+        formError.classList.remove("hidden");
+        return;
+      }
+
+      formError.classList.add("hidden");
+
+      const summary = `🚀 طلب جديد عبر موقع قود كود (GOOD CODE)\n` +
+                      `👤 الاسم: ${name}\n` +
+                      `📱 التواصل: ${contact}\n` +
+                      `📌 نوع الطلب: ${type}\n` +
+                      `📝 التفاصيل: ${details}`;
+
+      document.getElementById("form-summary-box").textContent = summary;
+      document.getElementById("whatsapp-send-link").href = `https://wa.me/${AGENCY_WHATSAPP}?text=${encodeURIComponent(summary)}`;
+
+      contactForm.classList.add("hidden");
+      formSuccess.classList.remove("hidden");
+      showToast("تم تجهيز طلبك بنجاح!");
+    });
+
+    function resetContactForm() {
+      contactForm.reset();
+      formSuccess.classList.add("hidden");
+      contactForm.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 7. HERO LIVE CODE TYPING ANIMATION
+    // =========================================================================
+    const codeSnippets = [
+`const project = await GoodCode.create({
+  client: "Your Vision",
+  engine: ["AI / Groq", "Firebase"],
+  ui: "Ultra-Modern Mobile-First",
+  quality: Infinity
+});
+console.log("🚀 Launched Successfully!");`,
+`// Building Enterprise & Interactive Apps
+GoodCode.deploy([
+  "Qaryatukum", "Matager Al-Bilad",
+  "Wafa Seiyun", "Baealawy Clinic"
+]);
+// Status: 100% Digital Perfection ✓`
+    ];
+    let snippetIdx = 0, charIdx = 0, isDeleting = false;
+    const codeOutput = document.getElementById("live-code-output");
+
+    function typeCodeLoop() {
+      const current = codeSnippets[snippetIdx];
+      if (!isDeleting) {
+        codeOutput.textContent = current.slice(0, ++charIdx);
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(typeCodeLoop, 2600);
+          return;
+        }
+        setTimeout(typeCodeLoop, 26);
+      } else {
+        codeOutput.textContent = current.slice(0, --charIdx);
+        if (charIdx === 0) {
+          isDeleting = false;
+          snippetIdx = (snippetIdx + 1) % codeSnippets.length;
+          setTimeout(typeCodeLoop, 400);
+          return;
+        }
+        setTimeout(typeCodeLoop, 12);
+      }
+    }
+
+    // =========================================================================
+    // 8. INTERACTIVE HERO CONSTELLATION CANVAS (Responsive)
+    // =========================================================================
+    const canvas = document.getElementById("hero-canvas");
+    const ctx = canvas.getContext("2d");
+    let nodes = [];
+
+    function resizeCanvas() {
+      const parent = canvas.parentElement;
+      canvas.width = parent.clientWidth;
+      canvas.height = parent.clientHeight;
+      const count = Math.min(55, Math.floor((canvas.width * canvas.height) / 18000));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 2 + 1.2
+      }));
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const isDark = document.documentElement.classList.contains("dark");
+      const dotColor = isDark ? "rgba(0, 194, 255, 0.75)" : "rgba(0, 102, 255, 0.55)";
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+        if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dist = Math.hypot(n.x - m.x, n.y - m.y);
+          if (dist < 135) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            const alpha = (1 - dist / 135) * (isDark ? 0.25 : 0.16);
+            ctx.strokeStyle = `rgba(0, 140, 255, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateCanvas);
+    }
+
+    // =========================================================================
+    // 9. SCROLL REVEAL & INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.addEventListener("resize", resizeCanvas);
+
+    window.onload = function () {
+      renderProjects("all");
+      resizeCanvas();
+      animateCanvas();
+      typeCodeLoop();
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    };
+  </script>
+</body>
+</html>
